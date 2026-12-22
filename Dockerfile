@@ -6,8 +6,9 @@ ENV DEBIAN_FRONTEND=noninteractive \
     PIP_NO_CACHE_DIR=1
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
-    git curl ca-certificates \
+    git curl ca-certificates build-essential pkg-config \
     libegl1 libgl1 libglib2.0-0 libosmesa6 libglvnd0 libgles2 libglew2.2 libglfw3 \
+    libegl-dev libgl-dev libx11-dev libxext-dev \
  && rm -rf /var/lib/apt/lists/*
 
 RUN python -c "import torch, torchvision; print('torch', torch.__version__, 'torchvision', torchvision.__version__)"
